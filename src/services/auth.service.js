@@ -4,7 +4,7 @@ const config = require('../config');
 const userRepository = require('../repositories/user.repository');
 const userService = require('../services/user.service');
 const AppError = require('../utils/AppError');
-const { use } = require('react');
+
 
 
 const signToken = (user) => 
@@ -24,7 +24,7 @@ async login({email, password}){
     if(!user || !await bcrypt.compare(password, user.password)){
         throw new AppError('Hibás e-mail vagy jelszó!', 400 );
     }
-    const {password: _, ...safeUser} = user.toJSON;
+    const {password: _, ...safeUser} = user.toJSON();
     return {user: safeUser, token: signToken(user)};
 },
 

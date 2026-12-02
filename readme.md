@@ -14,4 +14,6 @@
 
 8. réteg: hibakezelő mw
 
-9. réteg: auth, autor
+9. réteg: authenticat, authorize   mw, auth.service, auth.controller,   + routes (auth, user)
+
+10. réteg: TESZT - postman
