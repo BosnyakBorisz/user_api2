@@ -12,7 +12,7 @@ const User = sequelize.define('User', {
         validate: { isEmail: { msg: 'Érvénytelen email cím' } }
     },
     password: {type: DataTypes.STRING(255), allowNull:false}, // bcrypt hash
-    role : {type: DataTypes.ENUM('user', 'admin'), allowNull:false, defaultValue: 'user'},
+    //role : {type: DataTypes.ENUM('user', 'admin'), allowNull:false, defaultValue: 'user'},
 }, {
 tableName: 'users',
 timestamps: true,
