@@ -5,7 +5,7 @@ const ROLES = {
     model: Role,
     as: 'roles',
     attributes: ['id', 'name'],
-    trough: { attributes: [] },
+    through: { attributes: [] },
 };
 
 const ORDER = [['id', 'ASC'], [{ model: Role, as: 'roles' }, 'id', 'ASC']];
@@ -22,7 +22,7 @@ module.exports = {
         return User.findOne({ where: { email } })
     },
     findByEmailWithPassword(email) {
-        return User.scope('withPassword').findOne({ where: { email } });
+        return User.scope('withPassword').findOne({ where: { email }, include: ROLES });
     },
     async create(data, roleNames) {
         return sequelize.transaction(async (t) => {

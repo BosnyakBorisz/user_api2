@@ -4,13 +4,13 @@ const { sequelize, User, Role } = require('../models');
 const roleNames = ['admin', 'editor', 'user']
 const users = [
     {
-        name: 'Admin', email: 'admin@example.com', password: 'admin123', role: ['admin', 'user', 'editor']
+        name: 'Admin', email: 'admin@example.com', password: 'admin123', roles: ['admin', 'user', 'editor']
     },
     {
-        name: 'Teszt Elek', email: 'teszt@example.com', password: 'teszt123', role: ['user']
+        name: 'Teszt Elek', email: 'teszt@example.com', password: 'teszt123', roles: ['user']
     },
     {
-        name: 'EditorBela', email: 'bela@example.com', password: 'bela123', role: ['user', 'editor']
+        name: 'EditorBela', email: 'bela@example.com', password: 'bela123', roles: ['user', 'editor']
     }
 ];
 
