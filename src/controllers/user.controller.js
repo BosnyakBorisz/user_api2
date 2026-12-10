@@ -1,4 +1,4 @@
-const { create, update } = require('../repositories/user.repository');
+const { create, update, setRoles } = require('../repositories/user.repository');
 const userService = require('../services/user.service');
 
 module.exports = {
@@ -18,5 +18,8 @@ module.exports = {
     remove: async (req, res) => {
         res.status(204).end().json(await userService.remove(req.params.id));
         // res.status(204).end();  TODO? WTF...    
+    },
+    setRoles: async (req, res) => {
+        res.json(await userService.setRoles(req.params.id, req.body.roles, req.user));
     }
 }
